@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      <div class="container">
+    <h1>Meu controle Financeiro</h1>
+    <p>Saldo: R$ <span id="saldo">0</span></p>
+    <p>Gasto: R$ <span id="gasto">0</span></p>
+    <p>Cofre: R$ <span id="cofre">0</span></p>
+    <button id="btnGanho">Adicionar saldo</button>
+    <button id="btnGasto">Adicionar gasto</button>
+    <button id="btnGuardar">Guardar Dinheiro</button>
+    <button id="btnResgatar">Resgatar Dinheiro</button>
+    </div>
+    <script>
+      let saldo = 0;
+      let gasto = 0;
+      let cofre = 0;
+      saldo =
+      Number ( localStorage.getItem("saldo")) || 0;
+      gasto =
+      Number (localStorage.getItem("gasto")) || 0;
+      cofre = 
+      Number (localStorage.getItem("cofre")) || 0;
+      document.getElementById("saldo").innerText = saldo;
+      document.getElementById("gasto").innerText = gasto;
+      document.getElementById("cofre").innerText =cofre;
+      //Pega o botão
+      let btnGanho = document.getElementById("btnGanho");
+      //quando clica
+      btnGanho.onclick = function() {
+        let valor = prompt("Quanto você quer adicionar?");
+        //Nao quebrar o sistema
+        if (isNaN(valor)) {
+    alert("Digite apenas números!");
+    return;
+} 
+if (valor <= 0) {
+    alert("Digite um valor válido!");
+    return;
+}
+        saldo = saldo + Number(valor);
+      // salvar banco
+      localStorage.setItem("saldo", saldo);
+      localStorage.setItem("gasto", gasto);
+      localStorage.setItem("cofre", cofre);
+      //Atualizar a tela
+      document.getElementById("saldo").innerText = saldo;
+      }
+      let btnGasto = document.getElementById("btnGasto");
+      btnGasto.onclick = function() {
+        let valor = prompt("Quanto você gastou?");
+if (isNaN(valor)) {
+    alert("Digite apenas números!");
+    return;
+}
+if (valor <= 0) {
+    alert("Digite um valor válido!");
+    return;
+}
+        saldo = saldo - Number(valor);
+gasto = gasto + Number(valor);
+localStorage.setItem("saldo", saldo);
+localStorage.setItem("gasto", gasto);
+localStorage.setItem("cofre", cofre);
+document.getElementById("saldo").innerText = saldo;
+document.getElementById("gasto").innerText = gasto;
+}
+let btnGuardar = document.getElementById("btnGuardar");
+btnGuardar.onclick = function() {
+  let valor = prompt("Quanto você quer guardar?");
+if (isNaN(valor)) {
+    alert("Digite apenas números!");
+    return;
+}
+if (valor <= 0) {
+    alert("Digite um valor válido!");
+    return;
+}
+  if (Number(valor) > saldo) {
+    alert("Você não tem esse dinheiro!");
+    return;
+}
+saldo = saldo - Number(valor);
+cofre = cofre + Number(valor);
+localStorage.setItem("saldo", saldo);
+localStorage.setItem("gasto", gasto);
+localStorage.setItem("cofre", cofre);
+document.getElementById("saldo").innerText = saldo;
+document.getElementById("cofre").innerText = cofre;
+}
+let btnRetirar = document.getElementById("btnResgatar");
+btnRetirar.onclick = function() {
+  let valor = prompt("Quanto você quer retirar do cofre?");
+  if (isNaN(valor)) {
+    alert("Digite apenas números!");
+    return;
+}
+if (valor <= 0) {
+    alert("Digite um valor válido!");
+    return;
+}
+  if (Number(valor) > cofre) {
+    alert("Você não tem isso no cofre!");
+    return;
+}
+cofre = cofre - Number(valor);
+saldo = saldo + Number(valor);
+localStorage.setItem("saldo", saldo);
+localStorage.setItem("gasto", gasto);
+localStorage.setItem("cofre", cofre);
+document.getElementById("saldo").innerText = saldo;
+document.getElementById("cofre").innerText = cofre;
+}
+    </script>
+    </body>
+</html>
